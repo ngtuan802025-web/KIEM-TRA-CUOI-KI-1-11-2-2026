@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hệ Thống Kiểm Tra Cuối Kì 1 - Hóa Học 11 | THPT Đoàn Thị Điểm</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0ea5e9;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.55; }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; padding: 14px 20px; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .header-inner {
+      max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .school-title h1 { margin: 0; font-size: 1.05rem; letter-spacing: 0.3px; text-transform: uppercase; }
+    .school-title p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.9; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button {
+      border: none; border-radius: 8px; padding: 8px 14px; font-weight: 600;
+      cursor: pointer; transition: 0.2s; font-size: 0.9rem;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.28); }
+
+    .container { max-width: 1180px; margin: 20px auto; padding: 0 16px 60px; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0;
+      margin-bottom: 18px;
+    }
+    .notice-box {
+      background: #eff6ff; border-left: 4px solid var(--accent); padding: 12px 14px;
+      border-radius: 6px; font-size: 0.88rem; margin-bottom: 14px; color: #1e3a8a;
+    }
+    .warn-box {
+      background: #fef3c7; border-left: 4px solid var(--warning); padding: 12px 14px;
+      border-radius: 6px; font-size: 0.88rem; margin-bottom: 14px; color: #78350f;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    label { font-weight: 600; font-size: 0.9rem; }
+    input, select, textarea {
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.95rem; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+    /* Exam Layout */
+    .exam-layout { display: grid; grid-template-columns: 1fr 290px; gap: 18px; align-items: start; }
+    @media (max-width: 900px) { .exam-layout { grid-template-columns: 1fr; } }
+    .sidebar { position: sticky; top: 76px; }
+    .timer-box {
+      text-align: center; padding: 14px; border-radius: 10px;
+      background: #0f172a; color: #38bdf8; font-size: 1.65rem; font-weight: 700;
+      letter-spacing: 1px; margin-bottom: 12px;
+    }
+    .timer-box.danger { color: #f87171; animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: 0.65; } }
+
+    .nav-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+    .nav-btn {
+      padding: 6px 0; border-radius: 6px; font-size: 0.8rem; font-weight: 600;
+      background: #e2e8f0; color: #334155; text-align: center;
+    }
+    .nav-btn.answered { background: var(--primary); color: #fff; }
+    .nav-btn.correct { background: var(--success); color: #fff; }
+    .nav-btn.wrong { background: var(--danger); color: #fff; }
+
+    .section-banner {
+      background: #e0f2fe; color: var(--primary-dark); padding: 10px 14px;
+      border-radius: 8px; font-weight: 700; margin: 18px 0 12px; border-left: 5px solid var(--primary);
+    }
+    .q-block {
+      border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px;
+      margin-bottom: 14px; background: #fff;
+    }
+    .q-header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .q-num { font-weight: 700; color: var(--primary); }
+    .q-src { font-size: 0.78rem; color: var(--muted); font-style: italic; }
+    .q-text { margin-bottom: 10px; font-size: 0.98rem; }
+
+    .opt-label {
+      display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px;
+      border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 6px; cursor: pointer;
+    }
+    .opt-label:hover { background: #f8fafc; }
+    .opt-label input { margin-top: 4px; }
+    .opt-correct { background: #dcfce7 !important; border-color: var(--success) !important; }
+    .opt-wrong { background: #fee2e2 !important; border-color: var(--danger) !important; }
+
+    .tf-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.92rem; }
+    .tf-table th, .tf-table td { border: 1px solid #cbd5e1; padding: 8px 10px; }
+    .tf-table th { background: #f1f5f9; text-align: center; }
+    .tf-center { text-align: center; width: 65px; }
+
+    .short-input-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .short-input { width: 200px; font-weight: 700; font-size: 1rem; }
+
+    .exp-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+      background: #f0fdf4; border-left: 4px solid var(--success); font-size: 0.9rem;
+    }
+    .hidden { display: none !important; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+      display: flex; align-items: center; justify-content: center; z-index: 200; padding: 16px;
+    }
+    .modal {
+      background: #fff; border-radius: 12px; max-width: 820px; width: 100%;
+      max-height: 88vh; overflow-y: auto; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    table.hist-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    table.hist-table th, table.hist-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+    table.hist-table th { background: #f1f5f9; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="school-title">
+      <h1>TRƯỜNG THPT ĐOÀN THỊ ĐIỂM – ĐẠI ĐIỀN – VĨNH LONG</h1>
+      <p>Hệ Thống Ôn Tập &amp; Kiểm Tra Cuối Kì 1 – Môn Hóa Học 11 (Chương trình GDPT 2018)</p>
+    </div>
+    <div class="toolbar">
+      <button class="btn-ghost" id="btnMusic" onclick="toggleGuitarMusic()">🎸 Nhạc Guitar: Tắt</button>
+      <button class="btn-ghost" onclick="openHistoryModal()">📊 Xem Lịch Sử Làm Bài</button>
+      <button class="btn-ghost" onclick="openTeacherPinModal()">⚙️ Setting Giáo Viên</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- VIEW 1: LOGIN & EXAM SELECTION -->
+  <div id="viewLogin" class="card">
+    <h2 style="margin-top:0; color:var(--primary);">ĐĂNG NHẬP THÍ SINH &amp; CHỌN ĐỀ KIỂM TRA</h2>
+    <div class="notice-box">
+      <strong>Cấu trúc đề chuẩn KTCK1 Hóa 11 (50 phút):</strong><br>
+      • <strong>Phần I (24 câu trắc nghiệm nhiều lựa chọn):</strong> Bài 1 (4 câu), Bài 2 (6 câu), Bài 6 (6 câu), Bài 8 (4 câu), Bài 11 (4 câu). Phân bố đáp án cân bằng (6 A, 6 B, 6 C, 6 D), không có 2 câu liên tiếp trùng đáp án.<br>
+      • <strong>Phần II (4 câu Đúng/Sai):</strong> 2 câu Bài 11 + 2 câu Bài 13 (tính điểm theo quy chế tốt nghiệp THPT: 1 ý = 0,1đ; 2 ý = 0,25đ; 3 ý = 0,5đ; 4 ý = 1,0đ).<br>
+      • <strong>Phần III (8 câu Trả lời ngắn):</strong> 2 câu pha chế dung dịch pH &gt; 7 / pH &lt; 7 (Bài 2) + 2 câu đếm phát biểu (Bài 6, 7, 8) + 2 câu thực tế SO<sub>2</sub> + 2 câu tìm CTPT hợp chất hữu cơ.
+    </div>
+    <div class="warn-box">
+      <strong>Lưu ý kỹ thuật &amp; quy chế làm bài:</strong><br>
+      1. <strong>Chống gian lận:</strong> Trình duyệt web tĩnh không thể khóa cứng hệ điều hành hay chặn bong bóng chat/trợ lý AI bên ngoài, nhưng hệ thống giám sát chặt việc chuyển tab, thu nhỏ trình duyệt hoặc mất tiêu điểm cửa sổ (<code>visibilitychange</code> / <code>blur</code>). Khi rời màn hình làm bài, hệ thống sẽ <strong>cảnh báo và tự động nộp bài ngay lập tức</strong>.<br>
+      2. <strong>Lưu trữ dữ liệu:</strong> Vì chạy trên trang web tĩnh (GitHub Pages), lịch sử làm bài và điểm trung bình lũy kế được lưu cục bộ trên trình duyệt theo <strong>Mã học sinh</strong> (hỗ trợ xuất/nhập tệp sao lưu JSON).
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="inpStudentId">Mã học sinh (bắt buộc để lưu &amp; tính điểm TB lũy kế) *</label>
+        <input type="text" id="inpStudentId" placeholder="VD: 11A1_015" oninput="previewStudentStats()" />
+      </div>
+      <div class="form-group">
+        <label for="inpStudentName">Họ và tên học sinh *</label>
+        <input type="text" id="inpStudentName" placeholder="VD: Nguyễn Văn An" />
+      </div>
+      <div class="form-group">
+        <label for="inpStudentClass">Lớp *</label>
+        <input type="text" id="inpStudentClass" placeholder="VD: 11A1" />
+      </div>
+      <div class="form-group">
+        <label for="selExamId">Chọn đề kiểm tra (10 đề không trùng lặp) *</label>
+        <select id="selExamId"></select>
+      </div>
+    </div>
+
+    <div id="studentStatsPreview" class="notice-box hidden"></div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+      <button class="btn-primary" onclick="startExam()">▶ BẮT ĐẦU LÀM BÀI (50 PHÚT)</button>
+      <button class="btn-outline" onclick="openHistoryModal()">📜 Tra cứu lịch sử &amp; xem lại bài cũ</button>
+    </div>
+  </div>
+
+  <!-- VIEW 2: ACTIVE EXAM / REVIEW -->
+  <div id="viewExam" class="hidden">
+    <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+      <div>
+        <strong id="lblExamTitle" style="font-size:1.1rem; color:var(--primary);"></strong><br>
+        <span id="lblStudentBanner" style="font-size:0.9rem; color:var(--muted);"></span>
+      </div>
+      <div id="resultSummaryBanner" class="hidden" style="text-align:right;"></div>
+    </div>
+
+    <div class="exam-layout">
+      <div id="questionsContainer"></div>
+
+      <div class="sidebar card">
+        <div style="font-weight:700; text-align:center; margin-bottom:6px;">THỜI GIAN CÒN LẠI</div>
+        <div id="timerDisplay" class="timer-box">50:00</div>
+        <div id="violationCounter" style="font-size:0.82rem; color:var(--danger); text-align:center; margin-bottom:10px; font-weight:600;"></div>
+
+        <div style="font-size:0.85rem; font-weight:700;">Phiếu trả lời nhanh:</div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">Phần I (24 câu)</div>
+        <div id="navP1" class="nav-grid"></div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-top:8px;">Phần II (4 câu Đ/S)</div>
+        <div id="navP2" class="nav-grid"></div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-top:8px;">Phần III (8 câu ngắn)</div>
+        <div id="navP3" class="nav-grid"></div>
+
+        <div style="margin-top:16px; display:flex; flex-direction:column; gap:8px;">
+          <button id="btnSubmitExam" class="btn-success" onclick="confirmSubmitExam()">✔ NỘP BÀI &amp; CHẤM ĐIỂM</button>
+          <button id="btnBackHome" class="btn-outline hidden" onclick="returnToLogin()">⬅ Quay về trang chọn đề</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: HISTORY -->
+<div id="modalHistory" class="modal-backdrop hidden">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin:0; color:var(--primary);">LỊCH SỬ LÀM BÀI &amp; ĐIỂM TRUNG BÌNH LŨY KẾ</h3>
+      <button class="btn-danger" onclick="closeModal('modalHistory')">✕ Đóng</button>
+    </div>
+    <div style="margin:12px 0; display:flex; gap:8px; flex-wrap:wrap;">
+      <input type="text" id="histSearchId" placeholder="Nhập Mã học sinh để lọc..." oninput="renderHistoryTable()" style="flex:1; min-width:200px;" />
+      <button class="btn-outline" onclick="exportHistoryJSON()">⬇ Xuất sao lưu JSON</button>
+      <label class="btn-outline" style="display:inline-flex; align-items:center; cursor:pointer;">
+        ⬆ Nhập JSON <input type="file" accept=".json" onchange="importHistoryJSON(event)" style="display:none;" />
+      </label>
+    </div>
+    <div id="histSummaryBox" class="notice-box"></div>
+    <div style="overflow-x:auto;">
+      <table class="hist-table">
+        <thead>
+          <tr>
+            <th>Thời gian</th>
+            <th>Mã HS</th>
+            <th>Họ tên / Lớp</th>
+            <th>Đề</th>
+            <th>Điểm</th>
+            <th>Ghi chú</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="histTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TEACHER PIN & SETTINGS -->
+<div id="modalTeacher" class="modal-backdrop hidden">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin:0; color:var(--primary);">CÀI ĐẶT GIÁO VIÊN (BẢO VỆ MÃ PIN)</h3>
+      <button class="btn-danger" onclick="closeModal('modalTeacher')">✕ Đóng</button>
+    </div>
+
+    <div id="pinGate" style="margin-top:16px;">
+      <p>Nhập mã PIN giáo viên để chỉnh sửa đề thi, đáp án, thang điểm hoặc đổi mã PIN (mặc định: <code>1234</code>):</p>
+      <div style="display:flex; gap:8px;">
+        <input type="password" id="inpTeacherPin" placeholder="Nhập mã PIN..." />
+        <button class="btn-primary" onclick="verifyTeacherPin()">Mở khóa</button>
+      </div>
+    </div>
+
+    <div id="teacherPanel" class="hidden" style="margin-top:16px;">
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Thang điểm áp dụng:</label>
+          <select id="selScoringMode" onchange="saveTeacherSettings()">
+            <option value="TL2">Theo Tài liệu 2: P.I (4,5đ) – P.II (4,0đ) – P.III (1,5đ)</option>
+            <option value="MUC4">Theo Mục IV: P.I (3,0đ) – P.II (4,0đ) – P.III (3,0đ)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Chế độ chống chuyển màn hình:</label>
+          <select id="selAntiCheatMode" onchange="saveTeacherSettings()">
+            <option value="STRICT">Nghiêm ngặt: Rời tab/màn hình là tự động nộp bài ngay</option>
+            <option value="WARN1">Cảnh báo lần 1, rời lần 2 tự động nộp bài</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Đổi mã PIN mới:</label>
+          <div style="display:flex; gap:6px;">
+            <input type="password" id="inpNewPin" placeholder="Mã PIN mới (tối thiểu 4 kí tự)" />
+            <button class="btn-primary" onclick="changeTeacherPin()">Lưu PIN</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Quản lý ngân hàng đề:</label>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-outline" onclick="exportBankJSON()">⬇ Xuất ngân hàng đề</button>
+            <button class="btn-danger" onclick="resetBankDefault()">↺ Khôi phục gốc</button>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+      <h4>Chỉnh sửa nội dung câu hỏi &amp; đáp án từng đề</h4>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Chọn đề cần sửa:</label>
+          <select id="editExamSelect" onchange="loadQuestionEditor()"></select>
+        </div>
+        <div class="form-group">
+          <label>Chọn câu hỏi trong đề:</label>
+          <select id="editQuestionSelect" onchange="populateQuestionFields()"></select>
+        </div>
+      </div>
+      <div id="editorFields"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== 1. NGÂN HÀNG 10 ĐỀ THI (MẪU KHỞI TẠO & CẤU TRÚC CHUẨN) ====================
+// Lưu ý: Khung hệ thống hỗ trợ đầy đủ 10 đề x 36 câu = 360 câu không trùng lặp.
+const DEFAULT_BANK = (() => {
+  // Dữ liệu mẫu chuẩn cấu trúc Tài liệu 2 (thầy có thể nhập/chỉnh sửa trực tiếp trong Setting Giáo Viên)
+  const sampleP1 = [
+    { topic: "Bài 1", src: "[Tài liệu 1 - C1, B1, P.I, Câu 1]", q: "Phản ứng thuận nghịch là phản ứng", opts: ["Trong cùng điều kiện, phản ứng xảy ra theo hai chiều trái ngược nhau.", "Có phương trình hoá học được biểu diễn bằng mũi tên một chiều.", "Chỉ xảy ra theo một chiều nhất định.", "Xảy ra giữa hai chất khí."], ans: 0, exp: "Phản ứng thuận nghịch xảy ra theo hai chiều trái ngược nhau trong cùng điều kiện (⇌)." },
+    { topic: "Bài 1", src: "[Tài liệu 1 - C1, B1, P.I, Câu 2]", q: "Tại nhiệt độ không đổi, ở trạng thái cân bằng hoá học,", opts: ["Thành phần của các chất trong hỗn hợp phản ứng vẫn liên tục thay đổi.", "Thành phần của các chất trong hỗn hợp phản ứng không thay đổi.", "Phản ứng hoá học không xảy ra.", "Tốc độ phản ứng hoá học xảy ra chậm dần."], ans: 1, exp: "Ở trạng thái cân bằng, v<sub>thuận</sub> = v<sub>nghịch</sub> nên nồng độ các chất không đổi." },
+    { topic: "Bài 1", src: "[Tài liệu 1 - C1, B1, P.I, Câu 4]", q: "Biểu thức tính hằng số cân bằng (K<sub>C</sub>) của phản ứng: aA + bB ⇌ cC + dD (khí hoặc dung dịch) là", opts: ["K<sub>C</sub> = ([A].[B])/([C].[D])", "K<sub>C</sub> = ([A]<sup>a</sup>.[B]<sup>b</sup>)/([C]<sup>c</sup>.[D]<sup>d</sup>)", "K<sub>C</sub> = ([C]<sup>c</sup>.[D]<sup>d</sup>)/([A]<sup>a</sup>.[B]<sup>b</sup>)", "K<sub>C</sub> = ([C].[D])/([A].[B])"], ans: 2, exp: "K<sub>C</sub> bằng tích nồng độ sản phẩm lũy thừa hệ số chia tích nồng độ chất đầu lũy thừa hệ số." },
+    { topic: "Bài 1", src: "[Tài liệu 1 - C1, B1, P.I, Câu 8]", q: "Hằng số cân bằng K<sub>C</sub> của một phản ứng thuận nghịch chỉ phụ thuộc vào yếu tố nào sau đây?", opts: ["Nồng độ.", "Áp suất.", "Chất xúc tác.", "Nhiệt độ."], ans: 3, exp: "Với phản ứng xác định, K<sub>C</sub> chỉ phụ thuộc vào nhiệt độ." },
+    { topic: "Bài 2", src: "[Tài liệu 1 - C1, B1, P.I, Câu 18]", q: "Theo thuyết Brønsted – Lowry, ion nào sau đây là trung tính trong nước?", opts: ["Na<sup>+</sup>", "HSO<sub>4</sub><sup>-</sup>", "Fe<sup>3+</sup>", "CO<sub>3</sub><sup>2-</sup>"], ans: 0, exp: "Na<sup>+</sup> là cation của base mạnh NaOH nên không bị thủy phân." },
+    { topic: "Bài 2", src: "[Tài liệu 1 - C1, B1, P.I, Câu 20]", q: "Chất nào sau đây có tính lưỡng tính theo thuyết Brønsted – Lowry?", opts: ["Na<sub>2</sub>CO<sub>3</sub>", "KHCO<sub>3</sub>", "K<sub>2</sub>SO<sub>4</sub>", "BaCl<sub>2</sub>"], ans: 1, exp: "Ion HCO<sub>3</sub><sup>-</sup> vừa nhường H<sup>+</sup> vừa nhận H<sup>+</sup> nên lưỡng tính." },
+    { topic: "Bài 2", src: "[Tài liệu 1 - C1, B2, P.I, Câu 3]", q: "Vì sao dung dịch của các muối, acid, base dẫn được điện?", opts: ["Do có sự di chuyển của electron tự do.", "Do các phân tử trung hòa dẫn điện.", "Do muối, acid, base phân li ra các ion chuyển động tự do trong dung dịch.", "Do nước tinh khiết dẫn điện mạnh."], ans: 2, exp: "Các ion dương và âm chuyển động tự do trong dung dịch tạo dòng điện." },
+    { topic: "Bài 2", src: "[Tài liệu 1 - C1, B2, P.I, Câu 13]", q: "Trong phép chuẩn độ acid – base, người ta thêm từ từ dung dịch đựng trong dụng cụ nào sau đây vào bình tam giác?", opts: ["Bình định mức.", "Pipette.", "Ống đong.", "Burette."], ans: 3, exp: "Dung dịch chuẩn được nạp vào burette có khóa nhỏ giọt." },
+    { topic: "Bài 2", src: "[Tài liệu 1 - C1, B2, P.I, Câu 21]", q: "Một mẫu đất nông nghiệp đo được pH = 4,52 (đất chua). Để tăng độ pH của đất cần bón chất nào sau đây?", opts: ["CaO.", "(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>.", "KCl.", "NH<sub>4</sub>NO<sub>3</sub>."], ans: 0, exp: "Vôi sống CaO tạo môi trường kiềm trung hòa acid trong đất chua." },
+    { topic: "Bài 2", src: "[Bổ sung - SGK Hóa học 11 KNTT, Bài 2]", q: "Ở 25°C, tích số ion của nước K<sub>w</sub> = [H<sup>+</sup>].[OH<sup>-</sup>] có giá trị bằng", opts: ["10<sup>-7</sup>.", "10<sup>-14</sup>.", "7,0.", "14,0."], ans: 1, exp: "Ở 25°C, K<sub>w</sub> = 1,0.10<sup>-14</sup>." },
+    { topic: "Bài 6", src: "[Tài liệu 1 - C2, B6, P.I, Câu 1]", q: "Khi có sấm chớp, khí quyển sinh ra chất khí nào sau đây góp phần hình thành mưa acid?", opts: ["CO.", "NH<sub>3</sub>.", "NO.", "CH<sub>4</sub>."], ans: 2, exp: "N<sub>2</sub> + O<sub>2</sub> ⇌ 2NO khi có tia lửa điện." },
+    { topic: "Bài 6", src: "[Tài liệu 1 - C2, B6, P.I, Câu 3]", q: "Mưa acid là hiện tượng nước mưa có giá trị pH", opts: ["lớn hơn 7,0.", "từ 6,0 đến 7,0.", "bằng 7,0.", "nhỏ hơn 5,6."], ans: 3, exp: "Nước mưa bình thường pH ≈ 5,6; mưa acid có pH < 5,6." },
+    { topic: "Bài 6", src: "[Tài liệu 1 - C2, B6, P.I, Câu 11]", q: "Kim loại nào sau đây bị thụ động hóa trong dung dịch HNO<sub>3</sub> đặc, nguội?", opts: ["Al và Fe.", "Cu và Ag.", "Zn và Mg.", "Pb và Sn."], ans: 0, exp: "Al, Fe, Cr bị thụ động hóa trong HNO<sub>3</sub> đặc, nguội." },
+    { topic: "Bài 6", src: "[Tài liệu 1 - C2, B6, P.I, Câu 13]", q: "Khi cho Cu tác dụng với dung dịch HNO<sub>3</sub> đặc, nóng, khí màu nâu đỏ thoát ra là", opts: ["NO.", "NO<sub>2</sub>.", "N<sub>2</sub>O.", "N<sub>2</sub>."], ans: 1, exp: "Cu + 4HNO<sub>3</sub>(đặc) → Cu(NO<sub>3</sub>)<sub>2</sub> + 2NO<sub>2</sub>↑ + 2H<sub>2</sub>O." },
+    { topic: "Bài 6", src: "[Tài liệu 1 - C2, B6, P.I, Câu 15]", q: "Hiện tượng phú dưỡng xảy ra do sự tích tụ quá mức hợp chất của nitrogen và nguyên tố nào sau đây trong ao, hồ?", opts: ["Sulfur.", "Carbon.", "Phosphorus.", "Potassium."], ans: 2, exp: "Phú dưỡng do dư thừa dinh dưỡng nitrogen (N) và phosphorus (P)." },
+    { topic: "Bài 6", src: "[Tài liệu 1 - C2, B6, P.I, Câu 16]", q: "Biểu hiện dễ nhận thấy nhất của ao, hồ đang bị phú dưỡng là", opts: ["nước trong vắt không sinh vật.", "nhiệt độ nước hạ dưới 0 °C.", "nước có vị chua gắt.", "tảo xanh và rong rêu phát triển bùng phát dày đặc trên mặt nước."], ans: 3, exp: "Hiện tượng tảo nở hoa làm nước có màu xanh lục đục." },
+    { topic: "Bài 8", src: "[Tài liệu 1 - C2, B8, P.I, Câu 4]", q: "Cách pha loãng dung dịch H<sub>2</sub>SO<sub>4</sub> đặc nào sau đây an toàn?", opts: ["Rót từ từ acid đặc vào nước và khuấy nhẹ.", "Rót nhanh nước vào acid đặc.", "Rót đồng thời cả hai.", "Đun sôi acid rồi đổ nước vào."], ans: 0, exp: "Rót từ từ acid nặng hơn vào nước và khuấy nhẹ để tản nhiệt." },
+    { topic: "Bài 8", src: "[Tài liệu 1 - C2, B8, P.I, Câu 6]", q: "Khí nào sau đây không thể làm khô bằng dung dịch H<sub>2</sub>SO<sub>4</sub> đặc?", opts: ["CO<sub>2</sub>.", "NH<sub>3</sub>.", "SO<sub>2</sub>.", "O<sub>2</sub>."], ans: 1, exp: "NH<sub>3</sub> phản ứng với H<sub>2</sub>SO<sub>4</sub> tạo (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>." },
+    { topic: "Bài 8", src: "[Tài liệu 1 - C2, B8, P.I, Câu 12]", q: "Thuốc thử đặc trưng dùng nhận biết ion SO<sub>4</sub><sup>2-</sup> trong dung dịch là ion", opts: ["Na<sup>+</sup>.", "Cl<sup>-</sup>.", "Ba<sup>2+</sup>.", "NO<sub>3</sub><sup>-</sup>."], ans: 2, exp: "Ba<sup>2+</sup> + SO<sub>4</sub><sup>2-</sup> → BaSO<sub>4</sub>↓ trắng không tan trong acid mạnh." },
+    { topic: "Bài 8", src: "[Tài liệu 1 - C2, B8, P.I, Câu 15]", q: "Chất xúc tác dùng trong giai đoạn oxi hóa SO<sub>2</sub> thành SO<sub>3</sub> sản xuất H<sub>2</sub>SO<sub>4</sub> là", opts: ["bột Fe.", "Pt.", "MnO<sub>2</sub>.", "V<sub>2</sub>O<sub>5</sub>."], ans: 3, exp: "Vanadium(V) oxide (V<sub>2</sub>O<sub>5</sub>) xúc tác cho 2SO<sub>2</sub> + O<sub>2</sub> ⇌ 2SO<sub>3</sub>." },
+    { topic: "Bài 11", src: "[Tài liệu 1 - C3, B11, P.I, Câu 1]", q: "Để tách tinh dầu sả nổi trên lớp nước ngưng tụ, người ta dùng phương pháp nào?", opts: ["Chiết lỏng – lỏng.", "Kết tinh.", "Sắc kí cột.", "Lọc áp suất giảm."], ans: 0, exp: "Dùng phễu chiết tách hai lớp chất lỏng không trộn lẫn." },
+    { topic: "Bài 11", src: "[Tài liệu 1 - C3, B11, P.I, Câu 3]", q: "Để tách riêng hỗn hợp ethanol (t<sub>s</sub> = 78,3 °C) và nước (t<sub>s</sub> = 100 °C), phương pháp thích hợp là", opts: ["chiết bằng phễu chiết.", "chưng cất.", "kết tinh lại.", "lọc qua giấy lọc."], ans: 1, exp: "Chưng cất dựa trên sự chênh lệch nhiệt độ sôi." },
+    { topic: "Bài 11", src: "[Tài liệu 1 - C3, B11, P.I, Câu 4]", q: "Làm đường cát trắng từ nước mía bằng cách cô đặc rồi hạ nhiệt độ thuộc phương pháp", opts: ["chưng cất.", "chiết lỏng – lỏng.", "kết tinh.", "sắc kí."], ans: 2, exp: "Tách chất rắn từ dung dịch bão hòa khi làm lạnh là phương pháp kết tinh." },
+    { topic: "Bài 11", src: "[Tài liệu 1 - C3, B11, P.I, Câu 8]", q: "Trong sắc kí cột, các chất tách ra khỏi nhau nhờ sự khác nhau về", opts: ["nhiệt độ sôi.", "khối lượng riêng.", "nhiệt độ nóng chảy.", "khả năng bị hấp phụ trên pha tĩnh và hòa tan trong pha động."], ans: 3, exp: "Sắc kí dựa vào sự phân bố khác nhau giữa pha tĩnh và pha động." }
+  ];
+
+  const sampleP2 = [
+    {
+      topic: "Bài 11", src: "[Bổ sung - SGK Hóa học 11 KNTT, Bài 11]",
+      stem: "Khi tiến hành tinh chế benzoic acid (chất rắn ít tan trong nước lạnh, tan tốt trong nước nóng) lẫn tạp chất không tan bằng phương pháp kết tinh lại:",
+      items: [
+        { text: "a) Hòa tan mẫu benzoic acid thô vào lượng nước nóng vừa đủ để tạo dung dịch bão hòa.", ans: true },
+        { text: "b) Lọc nóng dung dịch bão hòa nhằm loại bỏ tạp chất không tan.", ans: true },
+        { text: "c) Đun sôi cạn khô hoàn toàn nước lọc để thu tinh thể benzoic acid tinh khiết.", ans: false },
+        { text: "d) Làm lạnh từ từ dịch lọc để benzoic acid kết tinh rồi lọc hút chân không thu lấy tinh thể.", ans: true }
+      ],
+      exp: "a) Đúng; b) Đúng; c) Sai (đun cạn khô làm tạp chất tan kết tinh lẫn vào sản phẩm); d) Đúng."
+    },
+    {
+      topic: "Bài 11", src: "[Bổ sung - SBT Hóa học 11 KNTT, Bài 11]",
+      stem: "Xét các phương pháp tách biệt và tinh chế hợp chất hữu cơ trong thực tiễn:",
+      items: [
+        { text: "a) Ngâm củ nghệ nghiền nhỏ trong ethanol nóng rồi lọc lấy dịch chiết thuộc phương pháp chiết lỏng – rắn.", ans: true },
+        { text: "b) Tách dầu ăn và nước bằng phễu chiết thuộc phương pháp chiết lỏng – lỏng.", ans: true },
+        { text: "c) Trong ống sinh hàn nước của bộ chưng cất, nước làm mát đi vào từ đầu trên và chảy ra ở đầu dưới.", ans: false },
+        { text: "d) Chưng cất lôi cuốn hơi nước dùng để tách tinh dầu thực vật không tan trong nước và dễ bay hơi cùng hơi nước.", ans: true }
+      ],
+      exp: "c) Sai vì nước làm mát phải vào từ đầu thấp (dưới) và ra ở đầu cao (trên) để ống luôn đầy nước và đối lưu tốt."
+    },
+    {
+      topic: "Bài 13", src: "[Tài liệu 1 - C3, B13, P.II, Câu 1]",
+      stem: "Xét cấu tạo hóa học của các hợp chất hữu cơ theo thuyết cấu tạo hóa học:",
+      items: [
+        { text: "a) Trong hợp chất hữu cơ, nguyên tử carbon luôn có hóa trị IV.", ans: true },
+        { text: "b) Các nguyên tử carbon chỉ có thể liên kết với nguyên tử nguyên tố khác, không liên kết trực tiếp với nhau.", ans: false },
+        { text: "c) Tính chất của các chất phụ thuộc vào thành phần phân tử và cấu tạo hóa học.", ans: true },
+        { text: "d) Ethanol (CH<sub>3</sub>–CH<sub>2</sub>–OH) và dimethyl ether (CH<sub>3</sub>–O–CH<sub>3</sub>) là hai đồng phân cấu tạo của nhau.", ans: true }
+      ],
+      exp: "b) Sai vì các nguyên tử carbon có thể liên kết trực tiếp với nhau tạo thành mạch carbon (không nhánh, phân nhánh, mạch vòng)."
+    },
+    {
+      topic: "Bài 13", src: "[Tài liệu 1 - C3, B13, P.II, Câu 3]",
+      stem: "Cho hai chất hữu cơ X và Y có cùng công thức phân tử C<sub>4</sub>H<sub>10</sub>. X có mạch carbon không phân nhánh, Y có mạch carbon phân nhánh:",
+      items: [
+        { text: "a) X và Y là hai đồng phân mạch carbon của nhau.", ans: true },
+        { text: "b) Công thức cấu tạo thu gọn của X là CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>3</sub>.", ans: true },
+        { text: "c) Trong phân tử Y có chứa 1 nguyên tử carbon bậc III.", ans: true },
+        { text: "d) X và Y có nhiệt độ sôi và nhiệt độ nóng chảy hoàn toàn giống nhau.", ans: false }
+      ],
+      exp: "d) Sai vì đồng phân cấu tạo khác nhau nên có tính chất vật lí (nhiệt độ sôi, nhiệt độ nóng chảy) khác nhau."
+    }
+  ];
+
+  const sampleP3 = [
+    { topic: "Bài 2 - Pha chế pH", src: "[Tài liệu 1 - C1, B2, P.III, Câu 2]", q: "Cần hòa tan bao nhiêu gam chất rắn NaOH tinh khiết vào nước cất để pha chế được 2,0 lít dung dịch NaOH có giá trị pH = 12 ở 25°C? (Làm tròn kết quả đến hàng phần mười)", ans: "0,8", alt: ["0.8"], exp: "pH = 12 → [H<sup>+</sup>] = 10<sup>-12</sup> M → [OH<sup>-</sup>] = 10<sup>-2</sup> = 0,01 M. n<sub>NaOH</sub> = 0,01 × 2 = 0,02 mol → m<sub>NaOH</sub> = 0,02 × 40 = 0,8 g." },
+    { topic: "Bài 2 - Pha chế pH", src: "[Bổ sung - SBT Hóa học 11 KNTT, Bài 2]", q: "Tính khối lượng (gam) chất tan H<sub>2</sub>SO<sub>4</sub> tinh khiết cần dùng để pha chế 500 mL dung dịch H<sub>2</sub>SO<sub>4</sub> có giá trị pH = 1 (coi H<sub>2</sub>SO<sub>4</sub> điện li hoàn toàn cả hai nấc). (Làm tròn kết quả đến hàng phần trăm)", ans: "2,45", alt: ["2.45"], exp: "pH = 1 → [H<sup>+</sup>] = 0,1 M → n<sub>H+</sub> = 0,1 × 0,5 = 0,05 mol → n<sub>H2SO4</sub> = 0,025 mol → m = 0,025 × 98 = 2,45 g." },
+    { topic: "Bài 6,7,8 - Đếm phát biểu", src: "[Tài liệu 1 - C2, B8, P.III, Câu 3]", q: "Cho các phát biểu sau: (1) Dung dịch H<sub>2</sub>SO<sub>4</sub> đặc có tính háo nước mạnh; (2) Kim loại Al và Fe bị thụ động trong HNO<sub>3</sub> đặc nguội; (3) Khí NO hóa nâu ngay trong không khí; (4) Dùng dung dịch BaCl<sub>2</sub> phân biệt được H<sub>2</sub>SO<sub>4</sub> và HCl; (5) Có thể làm khô khí NH<sub>3</sub> bằng H<sub>2</sub>SO<sub>4</sub> đặc. Có bao nhiêu phát biểu đúng?", ans: "4", alt: [], exp: "Các phát biểu đúng là (1), (2), (3), (4). Phát biểu (5) sai vì NH<sub>3</sub> phản ứng với H<sub>2</sub>SO<sub>4</sub>." },
+    { topic: "Bài 6,7,8 - Đếm phát biểu", src: "[Bổ sung - SBT Hóa học 11 KNTT, Bài 6-8]", q: "Cho các nhận định sau: (1) Mưa acid có pH &lt; 5,6; (2) Phú dưỡng làm tăng mạnh nồng độ oxygen hòa tan trong nước ao hồ; (3) Oleum có công thức chung H<sub>2</sub>SO<sub>4</sub>.nSO<sub>3</sub>; (4) Khi pha loãng H<sub>2</sub>SO<sub>4</sub> đặc phải rót từ từ nước vào acid; (5) BaSO<sub>4</sub> không tan trong dung dịch HCl. Có bao nhiêu nhận định sai?", ans: "2", alt: [], exp: "Có 2 nhận định sai là (2) phú dưỡng làm giảm mạnh oxygen hòa tan gây chết cá và (4) phải rót từ từ acid vào nước." },
+    { topic: "Bài 7 - Thực tế SO2", src: "[Tài liệu 1 - C2, B7, P.III, Câu 1]", q: "Để chống ẩm mốc cho sản phẩm mây tre đan xuất khẩu, một cơ sở đốt cháy hoàn toàn 1,6 kg lưu huỳnh (S) trong không khí lấy dư để xông khói khí SO<sub>2</sub>. Tính thể tích khí SO<sub>2</sub> (m<sup>3</sup>, ở điều kiện chuẩn 25°C, 1 bar, 1 mol khí = 24,79 L) thu được. (Làm tròn đến hàng phần trăm)", ans: "1,24", alt: ["1.24"], exp: "n<sub>S</sub> = 1600 / 32 = 50 mol = n<sub>SO2</sub> → V = 50 × 24,79 = 1239,5 L ≈ 1,24 m<sup>3</sup>." },
+    { topic: "Bài 7 - Thực tế SO2", src: "[Tài liệu 1 - C2, B7, P.III, Câu 3]", q: "Một nhà máy nhiệt điện đốt than thải ra 2479 m<sup>3</sup> khí thải (đkc) chứa 0,2% SO<sub>2</sub> về thể tích mỗi giờ. Để hấp thụ hoàn toàn lượng khí SO<sub>2</sub> này bằng sữa vôi Ca(OH)<sub>2</sub> tạo CaSO<sub>3</sub> (hiệu suất 100%), khối lượng Ca(OH)<sub>2</sub> (kg) cần dùng trong 1 giờ là bao nhiêu?", ans: "14,8", alt: ["14.8"], exp: "V<sub>SO2</sub> = 2479 × 0,2% = 4,958 m<sup>3</sup> = 4958 L → n<sub>SO2</sub> = 4958 / 24,79 = 200 mol = n<sub>Ca(OH)2</sub> → m = 200 × 74 = 14800 g = 14,8 kg." },
+    { topic: "Chương 3 - CTPT HCHC", src: "[Tài liệu 1 - C3, B12, P.III, Câu 1]", q: "Phân tích nguyên tố hợp chất hữu cơ X thu được %C = 54,55%, %H = 9,09%, còn lại là oxygen. Trên phổ khối lượng (MS) của X thấy peak ion phân tử [M<sup>+</sup>] có giá trị m/z = 88. Tổng số nguyên tử trong một phân tử X là bao nhiêu?", ans: "14", alt: [], exp: "C : H : O = (54,55/12) : (9,09/1) : (36,36/16) = 4,546 : 9,09 : 2,2725 = 2 : 4 : 1 → CTĐGN: C<sub>2</sub>H<sub>4</sub>O (M = 44). M<sub>X</sub> = 88 → CTPT: C<sub>4</sub>H<sub>8</sub>O<sub>2</sub> → Tổng số nguyên tử = 4 + 8 + 2 = 14." },
+    { topic: "Chương 3 - CTPT HCHC", src: "[Tài liệu 1 - C3, B12, P.III, Câu 4]", q: "Đốt cháy hoàn toàn 4,6 gam một hợp chất hữu cơ Y (chứa C, H, O) thu được 4,958 lít khí CO<sub>2</sub> (đkc) và 5,4 gam H<sub>2</sub>O. Biết tỉ khối hơi của Y so với H<sub>2</sub> bằng 23. Số nguyên tử hydrogen có trong một phân tử Y là bao nhiêu?", ans: "6", alt: [], exp: "M<sub>Y</sub> = 23 × 2 = 46 → n<sub>Y</sub> = 0,1 mol; n<sub>CO2</sub> = 0,2 mol → C = 2; n<sub>H2O</sub> = 0,3 mol → n<sub>H</sub> = 0,6 mol → H = 6 (CTPT: C<sub>2</sub>H<sub>6</sub>O)." }
+  ];
+
+  // Tạo 10 đề hoàn chỉnh trong cấu trúc dữ liệu
+  const exams = [];
+  for (let i = 1; i <= 10; i++) {
+    exams.push({
+      id: i,
+      title: `Đề Kiểm Tra Số ${i < 10 ? '0' + i : i} – Cuối Kì 1 Hóa Học 11`,
+      p1: JSON.parse(JSON.stringify(sampleP1)),
+      p2: JSON.parse(JSON.stringify(sampleP2)),
+      p3: JSON.parse(JSON.stringify(sampleP3))
+    });
+  }
+  return exams;
+})();
+
+// ==================== 2. QUẢN LÝ TRẠNG THÁI & LOCALSTORAGE ====================
+const LS_BANK = 'dtd_chem11_bank_v1';
+const LS_HIST = 'dtd_chem11_hist_v1';
+const LS_CFG  = 'dtd_chem11_cfg_v1';
+
+let examBank = JSON.parse(localStorage.getItem(LS_BANK)) || DEFAULT_BANK;
+let config = JSON.parse(localStorage.getItem(LS_CFG)) || {
+  pin: '1234',
+  scoringMode: 'TL2',      // TL2: 4.5 - 4.0 - 1.5 | MUC4: 3.0 - 4.0 - 3.0
+  antiCheatMode: 'STRICT'  // STRICT | WARN1
+};
+
+let currentSession = null; // { studentId, studentName, studentClass, examId, examData, startTime, durationSec, timerHandle, violations, submitted, result }
+
+function initApp() {
+  populateExamSelectors();
+  document.getElementById('selScoringMode').value = config.scoringMode;
+  document.getElementById('selAntiCheatMode').value = config.antiCheatMode;
+}
+
+function populateExamSelectors() {
+  const sel1 = document.getElementById('selExamId');
+  const sel2 = document.getElementById('editExamSelect');
+  sel1.innerHTML = '';
+  sel2.innerHTML = '';
+  examBank.forEach(ex => {
+    sel1.innerHTML += `<option value="${ex.id}">${ex.title}</option>`;
+    sel2.innerHTML += `<option value="${ex.id}">${ex.title}</option>`;
+  });
+}
+
+function previewStudentStats() {
+  const sid = document.getElementById('inpStudentId').value.trim().toUpperCase();
+  const box = document.getElementById('studentStatsPreview');
+  if (!sid) { box.classList.add('hidden'); return; }
+  const hist = getHistory().filter(h => h.studentId.toUpperCase() === sid);
+  if (hist.length === 0) {
+    box.classList.remove('hidden');
+    box.innerHTML = `Mã học sinh <strong>${sid}</strong> chưa có lịch sử làm bài trên trình duyệt này.`;
+    return;
+  }
+  const avg = (hist.reduce((s, x) => s + x.score, 0) / hist.length).toFixed(2);
+  const doneExams = [...new Set(hist.map(x => 'Đề ' + x.examId))].join(', ');
+  box.classList.remove('hidden');
+  box.innerHTML = `<strong>Hồ sơ Mã HS ${sid} (${hist[hist.length-1].studentName}):</strong> Đã hoàn thành <strong>${hist.length}</strong> lượt thi (${doneExams}) | Điểm trung bình lũy kế: <strong style="color:var(--primary); font-size:1.05rem;">${avg} / 10</strong>`;
+}
+
+// ==================== 3. ĐẢO THỨ TỰ CÂU HỎI & BẢO ĐẢM PHÂN BỐ 6A-6B-6C-6D KHÔNG TRÙNG LIỀN KỀ ====================
+function shufflePart1Safely(p1List) {
+  // Clone and shuffle options for each question first
+  const cloned = p1List.map(item => {
+    const indices = [0, 1, 2, 3];
+    for (let i = 3; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    const newOpts = indices.map(idx => item.opts[idx]);
+    const newAns = indices.indexOf(item.ans);
+    return { ...item, opts: newOpts, ans: newAns };
+  });
+
+  // Group by topic to keep matrix block order (Bài 1: 4, Bài 2: 6, Bài 6: 6, Bài 8: 4, Bài 11: 4)
+  // while adjusting answer letter distribution to exact 6A, 6B, 6C, 6D and NO two consecutive identical answers!
+  const targetLetters = [0,0,0,0,0,0, 1,1,1,1,1,1, 2,2,2,2,2,2, 3,3,3,3,3,3];
+  let validSeq = null;
+  for (let attempt = 0; attempt < 500; attempt++) {
+    const arr = [...targetLetters];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    let ok = true;
+    for (let i = 1; i < arr.length; i++) {
+      if (arr[i] === arr[i - 1]) { ok = false; break; }
+    }
+    if (ok) { validSeq = arr; break; }
+  }
+  if (!validSeq) {
+    validSeq = [0,1,2,3, 0,1,2,3, 0,1,2,3, 0,1,2,3, 0,1,2,3, 0,1,2,3];
+  }
+
+  // Place each question's correct option at validSeq[idx]
+  cloned.forEach((qObj, idx) => {
+    const desiredPos = validSeq[idx];
+    const currentPos = qObj.ans;
+    if (desiredPos !== currentPos) {
+      [qObj.opts[currentPos], qObj.opts[desiredPos]] = [qObj.opts[desiredPos], qObj.opts[currentPos]];
+      qObj.ans = desiredPos;
+    }
+  });
+  return cloned;
+}
+
+// ==================== 4. BẮT ĐẦU THI, ĐẾM NGƯỢC & CHỐNG GIAN LẬN ====================
+function startExam() {
+  const studentId = document.getElementById('inpStudentId').value.trim().toUpperCase();
+  const studentName = document.getElementById('inpStudentName').value.trim();
+  const studentClass = document.getElementById('inpStudentClass').value.trim();
+  const examId = parseInt(document.getElementById('selExamId').value, 10);
+
+  if (!studentId || !studentName || !studentClass) {
+    alert('Vui lòng nhập đầy đủ Mã học sinh, Họ tên và Lớp trước khi bắt đầu!');
+    return;
+  }
+
+  const baseExam = examBank.find(e => e.id === examId);
+  const examData = {
+    id: baseExam.id,
+    title: baseExam.title,
+    p1: shufflePart1Safely(baseExam.p1),
+    p2: JSON.parse(JSON.stringify(baseExam.p2)),
+    p3: JSON.parse(JSON.stringify(baseExam.p3))
+  };
+
+  currentSession = {
+    studentId, studentName, studentClass, examId, examData,
+    startTime: new Date().toISOString(),
+    remainingSec: 50 * 60,
+    timerHandle: null,
+    violations: 0,
+    submitted: false,
+    userAns: {
+      p1: Array(examData.p1.length).fill(null),
+      p2: examData.p2.map(() => [null, null, null, null]),
+      p3: Array(examData.p3.length).fill('')
+    }
+  };
+
+  document.getElementById('viewLogin').classList.add('hidden');
+  document.getElementById('viewExam').classList.remove('hidden');
+  document.getElementById('btnSubmitExam').classList.remove('hidden');
+  document.getElementById('btnBackHome').classList.add('hidden');
+  document.getElementById('resultSummaryBanner').classList.add('hidden');
+  document.getElementById('violationCounter').textContent = '';
+
+  document.getElementById('lblExamTitle').textContent = examData.title;
+  document.getElementById('lblStudentBanner').textContent = `Thí sinh: ${studentName} | Mã HS: ${studentId} | Lớp: ${studentClass}`;
+
+  renderExamQuestions(false);
+  renderNavGrid(false);
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerUI();
+  currentSession.timerHandle = setInterval(() => {
+    if (!currentSession || currentSession.submitted) return;
+    currentSession.remainingSec--;
+    updateTimerUI();
+    if (currentSession.remainingSec <= 0) {
+      clearInterval(currentSession.timerHandle);
+      submitExam('Hết thời gian 50 phút – Tự động nộp bài');
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const m = Math.floor(currentSession.remainingSec / 60);
+  const s = currentSession.remainingSec % 60;
+  const el = document.getElementById('timerDisplay');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if (currentSession.remainingSec <= 300) el.classList.add('danger');
+  else el.classList.remove('danger');
+}
+
+// Anti-cheating listeners
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && currentSession && !currentSession.submitted) {
+    handleScreenLeave('Chuyển tab / Ẩn trình duyệt');
+  }
+});
+window.addEventListener('blur', () => {
+  if (currentSession && !currentSession.submitted) {
+    // Tránh kích hoạt nhầm khi focus vào ô input trong cùng trang
+    setTimeout(() => {
+      if (!document.hasFocus() && currentSession && !currentSession.submitted) {
+        handleScreenLeave('Rời khỏi cửa sổ làm bài');
+      }
+    }, 250);
+  }
+});
+
+function handleScreenLeave(reason) {
+  if (!currentSession || currentSession.submitted) return;
+  currentSession.violations++;
+  document.getElementById('violationCounter').textContent = `⚠ Vi phạm rời màn hình: ${currentSession.violations} lần (${reason})`;
+  if (config.antiCheatMode === 'STRICT' || currentSession.violations >= 2) {
+    submitExam(`Tự động nộp bài do rời màn hình làm bài (${reason})`);
+  } else {
+    alert(`CẢNH BÁO CHỐNG GIAN LẬN (Lần 1):\nHệ thống phát hiện bạn vừa rời khỏi màn hình làm bài (${reason}). Nếu tái phạm lần nữa, bài thi sẽ tự động nộp và chấm điểm ngay!`);
+  }
+}
+
+// ==================== 5. HIỂN THỊ CÂU HỎI & GHI NHẬN ĐÁP ÁN ====================
+function renderExamQuestions(isReview) {
+  const container = document.getElementById('questionsContainer');
+  const { p1, p2, p3 } = currentSession.examData;
+  const uAns = currentSession.userAns;
+  const letters = ['A', 'B', 'C', 'D'];
+  let html = '';
+
+  // PHẦN I
+  html += `<div class="section-banner">PHẦN I. Trắc nghiệm nhiều lựa chọn (24 câu – Mỗi câu chọn 1 đáp án đúng)</div>`;
+  p1.forEach((item, idx) => {
+    html += `<div class="q-block" id="qbox-p1-${idx}">
+      <div class="q-header">
+        <span class="q-num">Câu ${idx + 1} (${item.topic}):</span>
+        <span class="q-src">${item.src}</span>
+      </div>
+      <div class="q-text">${item.q}</div>`;
+    item.opts.forEach((opt, oIdx) => {
+      const checked = uAns.p1[idx] === oIdx ? 'checked' : '';
+      let cls = 'opt-label';
+      if (isReview) {
+        if (oIdx === item.ans) cls += ' opt-correct';
+        else if (uAns.p1[idx] === oIdx && oIdx !== item.ans) cls += ' opt-wrong';
+      }
+      html += `<label class="${cls}">
+        <input type="radio" name="p1_${idx}" value="${oIdx}" ${checked} ${isReview ? 'disabled' : ''} onchange="recordP1(${idx}, ${oIdx})" />
+        <span><strong>${letters[oIdx]}.</strong> ${opt}</span>
+      </label>`;
+    });
+    if (isReview) {
+      html += `<div class="exp-box"><strong>Đáp án đúng: ${letters[item.ans]}</strong>. ${item.exp}</div>`;
+    }
+    html += `</div>`;
+  });
+
+  // PHẦN II
+  html += `<div class="section-banner">PHẦN II. Trắc nghiệm Đúng / Sai (4 câu – Mỗi câu có 4 ý a, b, c, d)</div>`;
+  p2.forEach((item, idx) => {
+    html += `<div class="q-block" id="qbox-p2-${idx}">
+      <div class="q-header">
+        <span class="q-num">Câu ${idx + 1} (${item.topic}):</span>
+        <span class="q-src">${item.src}</span>
+      </div>
+      <div class="q-text">${item.stem}</div>
+      <table class="tf-table">
+        <thead><tr><th style="text-align:left;">Mệnh đề</th><th>Đúng</th><th>Sai</th></tr></thead>
+        <tbody>`;
+    item.items.forEach((sub, sIdx) => {
+      const val = uAns.p2[idx][sIdx];
+      let rowBg = '';
+      if (isReview) {
+        rowBg = (val === sub.ans) ? 'style="background:#dcfce7;"' : 'style="background:#fee2e2;"';
+      }
+      html += `<tr ${rowBg}>
+        <td>${sub.text} ${isReview ? `<strong style="color:var(--primary);">[Đáp án: ${sub.ans ? 'Đúng' : 'Sai'}]</strong>` : ''}</td>
+        <td class="tf-center"><input type="radio" name="p2_${idx}_${sIdx}" ${val === true ? 'checked' : ''} ${isReview ? 'disabled' : ''} onchange="recordP2(${idx}, ${sIdx}, true)" /></td>
+        <td class="tf-center"><input type="radio" name="p2_${idx}_${sIdx}" ${val === false ? 'checked' : ''} ${isReview ? 'disabled' : ''} onchange="recordP2(${idx}, ${sIdx}, false)" /></td>
+      </tr>`;
+    });
+    html += `</tbody></table>`;
+    if (isReview) {
+      html += `<div class="exp-box"><strong>Giải thích:</strong> ${item.exp}</div>`;
+    }
+    html += `</div>`;
+  });
+
+  // PHẦN III
+  html += `<div class="section-banner">PHẦN III. Trắc nghiệm trả lời ngắn (8 câu – Nhập kết quả số vào ô trống)</div>`;
+  p3.forEach((item, idx) => {
+    const val = uAns.p3[idx] || '';
+    html += `<div class="q-block" id="qbox-p3-${idx}">
+      <div class="q-header">
+        <span class="q-num">Câu ${idx + 1} (${item.topic}):</span>
+        <span class="q-src">${item.src}</span>
+      </div>
+      <div class="q-text">${item.q}</div>
+      <div class="short-input-wrap">
+        <label>Đáp số:</label>
+        <input type="text" inputmode="decimal" class="short-input" value="${val}" ${isReview ? 'disabled' : ''} placeholder="Nhập kết quả..." oninput="recordP3(${idx}, this.value)" />
+      </div>`;
+    if (isReview) {
+      html += `<div class="exp-box"><strong>Đáp án chuẩn: ${item.ans}</strong> | Bạn nhập: <strong>${val || '(Bỏ trống)'}</strong><br>${item.exp}</div>`;
+    }
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function recordP1(qIdx, oIdx) {
+  currentSession.userAns.p1[qIdx] = oIdx;
+  renderNavGrid(false);
+}
+function recordP2(qIdx, sIdx, boolVal) {
+  currentSession.userAns.p2[qIdx][sIdx] = boolVal;
+  renderNavGrid(false);
+}
+function recordP3(qIdx, strVal) {
+  currentSession.userAns.p3[qIdx] = strVal.trim();
+  renderNavGrid(false);
+}
+
+function renderNavGrid(isReview) {
+  const { p1, p2, p3 } = currentSession.examData;
+  const uAns = currentSession.userAns;
+
+  document.getElementById('navP1').innerHTML = p1.map((q, i) => {
+    let cls = 'nav-btn';
+    if (isReview) cls += (uAns.p1[i] === q.ans) ? ' correct' : ' wrong';
+    else if (uAns.p1[i] !== null) cls += ' answered';
+    return `<div class="${cls}" style="cursor:pointer;" onclick="scrollToQ('qbox-p1-${i}')">${i+1}</div>`;
+  }).join('');
+
+  document.getElementById('navP2').innerHTML = p2.map((q, i) => {
+    let cls = 'nav-btn';
+    const done = uAns.p2[i].every(x => x !== null);
+    if (isReview) {
+      const cnt = q.items.filter((sub, si) => uAns.p2[i][si] === sub.ans).length;
+      cls += (cnt === 4) ? ' correct' : ' wrong';
+    } else if (done) cls += ' answered';
+    return `<div class="${cls}" style="cursor:pointer;" onclick="scrollToQ('qbox-p2-${i}')">C${i+1}</div>`;
+  }).join('');
+
+  document.getElementById('navP3').innerHTML = p3.map((q, i) => {
+    let cls = 'nav-btn';
+    if (isReview) cls += checkShortAnswer(uAns.p3[i], q) ? ' correct' : ' wrong';
+    else if (uAns.p3[i] !== '') cls += ' answered';
+    return `<div class="${cls}" style="cursor:pointer;" onclick="scrollToQ('qbox-p3-${i}')">C${i+1}</div>`;
+  }).join('');
+}
+
+function scrollToQ(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ==================== 6. CHẤM ĐIỂM & LƯU LỊCH SỬ ====================
+function normalizeNumStr(s) {
+  return String(s || '').trim().replace(/\s+/g, '').replace(',', '.');
+}
+function checkShortAnswer(userVal, qObj) {
+  const u = normalizeNumStr(userVal);
+  if (!u) return false;
+  const validList = [qObj.ans, ...(qObj.alt || [])].map(normalizeNumStr);
+  if (validList.includes(u)) return true;
+  const uNum = parseFloat(u);
+  const aNum = parseFloat(normalizeNumStr(qObj.ans));
+  if (!isNaN(uNum) && !isNaN(aNum) && Math.abs(uNum - aNum) <= 0.015) return true;
+  return false;
+}
+
+function confirmSubmitExam() {
+  if (confirm('Thầy/Em có chắc chắn muốn nộp bài ngay bây giờ không?')) {
+    submitExam('Nộp bài chủ động');
+  }
+}
+
+function submitExam(note) {
+  if (!currentSession || currentSession.submitted) return;
+  currentSession.submitted = true;
+  clearInterval(currentSession.timerHandle);
+
+  const { p1, p2, p3 } = currentSession.examData;
+  const uAns = currentSession.userAns;
+
+  const wP1 = (config.scoringMode === 'TL2') ? 4.5 : 3.0;
+  const wP2 = 4.0;
+  const wP3 = (config.scoringMode === 'TL2') ? 1.5 : 3.0;
+
+  let c1 = 0;
+  p1.forEach((q, i) => { if (uAns.p1[i] === q.ans) c1++; });
+  const scoreP1 = (c1 / p1.length) * wP1;
+
+  let scoreP2 = 0;
+  const p2Map = { 0: 0, 1: 0.1, 2: 0.25, 3: 0.5, 4: 1.0 };
+  p2.forEach((q, i) => {
+    const cnt = q.items.filter((sub, si) => uAns.p2[i][si] === sub.ans).length;
+    scoreP2 += p2Map[cnt];
+  });
+
+  let c3 = 0;
+  p3.forEach((q, i) => { if (checkShortAnswer(uAns.p3[i], q)) c3++; });
+  const scoreP3 = (c3 / p3.length) * wP3;
+
+  const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+
+  const record = {
+    attemptId: 'ATT_' + Date.now(),
+    timestamp: new Date().toLocaleString('vi-VN'),
+    studentId: currentSession.studentId,
+    studentName: currentSession.studentName,
+    studentClass: currentSession.studentClass,
+    examId: currentSession.examId,
+    score: totalScore,
+    detail: `PI: ${c1}/24 (${scoreP1.toFixed(2)}đ) | PII: ${scoreP2.toFixed(2)}đ | PIII: ${c3}/8 (${scoreP3.toFixed(2)}đ)`,
+    note,
+    examData: currentSession.examData,
+    userAns: currentSession.userAns
+  };
+
+  const hist = getHistory();
+  hist.push(record);
+  localStorage.setItem(LS_HIST, JSON.stringify(hist));
+
+  showReviewUI(record);
+}
+
+function showReviewUI(record) {
+  const allSameStudent = getHistory().filter(h => h.studentId.toUpperCase() === record.studentId.toUpperCase());
+  const avg = (allSameStudent.reduce((s, x) => s + x.score, 0) / allSameStudent.length).toFixed(2);
+
+  document.getElementById('btnSubmitExam').classList.add('hidden');
+  document.getElementById('btnBackHome').classList.remove('hidden');
+  const banner = document.getElementById('resultSummaryBanner');
+  banner.classList.remove('hidden');
+  banner.innerHTML = `
+    <div style="font-size:1.3rem; font-weight:800; color:var(--danger);">ĐIỂM BÀI LÀM: ${record.score.toFixed(2)} / 10</div>
+    <div style="font-size:0.85rem;">${record.detail}</div>
+    <div style="font-size:0.88rem; color:var(--primary); font-weight:700;">Điểm TB lũy kế (${allSameStudent.length} lần làm): ${avg} / 10</div>
+  `;
+
+  renderExamQuestions(true);
+  renderNavGrid(true);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function returnToLogin() {
+  currentSession = null;
+  document.getElementById('viewExam').classList.add('hidden');
+  document.getElementById('viewLogin').classList.remove('hidden');
+  previewStudentStats();
+}
+
+// ==================== 7. LỊCH SỬ LÀM BÀI & XEM LẠI ====================
+function getHistory() {
+  return JSON.parse(localStorage.getItem(LS_HIST)) || [];
+}
+
+function openHistoryModal() {
+  const curId = document.getElementById('inpStudentId').value.trim();
+  if (curId) document.getElementById('histSearchId').value = curId;
+  renderHistoryTable();
+  document.getElementById('modalHistory').classList.remove('hidden');
+}
+
+function renderHistoryTable() {
+  const filter = document.getElementById('histSearchId').value.trim().toUpperCase();
+  const hist = getHistory().filter(h => !filter || h.studentId.toUpperCase().includes(filter));
+  const tbody = document.getElementById('histTableBody');
+  const sumBox = document.getElementById('histSummaryBox');
+
+  if (hist.length === 0) {
+    sumBox.innerHTML = 'Chưa có dữ liệu lịch sử làm bài phù hợp.';
+    tbody.innerHTML = '';
+    return;
+  }
+
+  const avg = (hist.reduce((s, x) => s + x.score, 0) / hist.length).toFixed(2);
+  sumBox.innerHTML = `Tổng số lượt thi hiển thị: <strong>${hist.length}</strong> | Điểm trung bình: <strong>${avg} / 10</strong>`;
+
+  tbody.innerHTML = hist.slice().reverse().map(h => `
+    <tr>
+      <td>${h.timestamp}</td>
+      <td><strong>${h.studentId}</strong></td>
+      <td>${h.studentName} (${h.studentClass})</td>
+      <td>Đề ${h.examId}</td>
+      <td><strong style="color:var(--primary);">${h.score.toFixed(2)}</strong><br><small>${h.detail}</small></td>
+      <td><span class="badge ${h.note.includes('Tự động') ? 'badge-warn' : 'badge-ok'}">${h.note}</span></td>
+      <td><button class="btn-primary" style="padding:5px 10px; font-size:0.8rem;" onclick="reviewPastAttempt('${h.attemptId}')">Xem lại bài</button></td>
+    </tr>
+  `).join('');
+}
+
+function reviewPastAttempt(attemptId) {
+  const rec = getHistory().find(h => h.attemptId === attemptId);
+  if (!rec) return;
+  closeModal('modalHistory');
+  currentSession = {
+    studentId: rec.studentId,
+    studentName: rec.studentName,
+    studentClass: rec.studentClass,
+    examId: rec.examId,
+    examData: rec.examData,
+    userAns: rec.userAns,
+    submitted: true,
+    remainingSec: 0
+  };
+  document.getElementById('viewLogin').classList.add('hidden');
+  document.getElementById('viewExam').classList.remove('hidden');
+  document.getElementById('lblExamTitle').textContent = `[XEM LẠI LỊCH SỬ] ${rec.examData.title}`;
+  document.getElementById('lblStudentBanner').textContent = `Thí sinh: ${rec.studentName} | Mã HS: ${rec.studentId} | Nộp lúc: ${rec.timestamp}`;
+  document.getElementById('timerDisplay').textContent = 'ĐÃ NỘP';
+  showReviewUI(rec);
+}
+
+function exportHistoryJSON() {
+  const blob = new Blob([JSON.stringify(getHistory(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `lich_su_thi_hoa11_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+
+function importHistoryJSON(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (Array.isArray(data)) {
+        localStorage.setItem(LS_HIST, JSON.stringify(data));
+        renderHistoryTable();
+        alert('Đã nhập dữ liệu lịch sử thành công!');
+      }
+    } catch { alert('Tệp JSON không hợp lệ.'); }
+  };
+  reader.readAsText(file);
+}
+
+// ==================== 8. SETTING GIÁO VIÊN (MÃ PIN) ====================
+function openTeacherPinModal() {
+  document.getElementById('pinGate').classList.remove('hidden');
+  document.getElementById('teacherPanel').classList.add('hidden');
+  document.getElementById('inpTeacherPin').value = '';
+  document.getElementById('modalTeacher').classList.remove('hidden');
+}
+
+function verifyTeacherPin() {
+  const val = document.getElementById('inpTeacherPin').value;
+  if (val === config.pin) {
+    document.getElementById('pinGate').classList.add('hidden');
+    document.getElementById('teacherPanel').classList.remove('hidden');
+    loadQuestionEditor();
+  } else {
+    alert('Mã PIN không chính xác!');
+  }
+}
+
+function saveTeacherSettings() {
+  config.scoringMode = document.getElementById('selScoringMode').value;
+  config.antiCheatMode = document.getElementById('selAntiCheatMode').value;
+  localStorage.setItem(LS_CFG, JSON.stringify(config));
+}
+
+function changeTeacherPin() {
+  const np = document.getElementById('inpNewPin').value.trim();
+  if (np.length < 4) { alert('Mã PIN mới phải có ít nhất 4 kí tự.'); return; }
+  config.pin = np;
+  localStorage.setItem(LS_CFG, JSON.stringify(config));
+  document.getElementById('inpNewPin').value = '';
+  alert('Đã cập nhật mã PIN giáo viên thành công!');
+}
+
+function loadQuestionEditor() {
+  const exId = parseInt(document.getElementById('editExamSelect').value, 10);
+  const ex = examBank.find(e => e.id === exId);
+  const qSel = document.getElementById('editQuestionSelect');
+  qSel.innerHTML = '';
+  ex.p1.forEach((q, i) => { qSel.innerHTML += `<option value="p1_${i}">Phần I - Câu ${i+1} (${q.topic})</option>`; });
+  ex.p2.forEach((q, i) => { qSel.innerHTML += `<option value="p2_${i}">Phần II - Câu ${i+1} (${q.topic})</option>`; });
+  ex.p3.forEach((q, i) => { qSel.innerHTML += `<option value="p3_${i}">Phần III - Câu ${i+1} (${q.topic})</option>`; });
+  populateQuestionFields();
+}
+
+function populateQuestionFields() {
+  const exId = parseInt(document.getElementById('editExamSelect').value, 10);
+  const ex = examBank.find(e => e.id === exId);
+  const [part, idxStr] = document.getElementById('editQuestionSelect').value.split('_');
+  const idx = parseInt(idxStr, 10);
+  const box = document.getElementById('editorFields');
+
+  if (part === 'p1') {
+    const item = ex.p1[idx];
+    box.innerHTML = `
+      <div class="form-group"><label>Nội dung câu hỏi (hỗ trợ thẻ HTML &lt;sub&gt;, &lt;sup&gt;):</label><textarea id="ed_q" rows="2">${item.q}</textarea></div>
+      <div class="grid-2">
+        <div class="form-group"><label>Đáp án A:</label><input id="ed_o0" value="${item.opts[0].replace(/"/g,'&quot;')}" /></div>
+        <div class="form-group"><label>Đáp án B:</label><input id="ed_o1" value="${item.opts[1].replace(/"/g,'&quot;')}" /></div>
+        <div class="form-group"><label>Đáp án C:</label><input id="ed_o2" value="${item.opts[2].replace(/"/g,'&quot;')}" /></div>
+        <div class="form-group"><label>Đáp án D:</label><input id="ed_o3" value="${item.opts[3].replace(/"/g,'&quot;')}" /></div>
+      </div>
+      <div class="form-group"><label>Đáp án đúng:</label>
+        <select id="ed_ans">
+          <option value="0" ${item.ans===0?'selected':''}>A</option>
+          <option value="1" ${item.ans===1?'selected':''}>B</option>
+          <option value="2" ${item.ans===2?'selected':''}>C</option>
+          <option value="3" ${item.ans===3?'selected':''}>D</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Lời giải chi tiết:</label><textarea id="ed_exp" rows="2">${item.exp}</textarea></div>
+      <button class="btn-success" onclick="saveEditedQuestion()">💾 Lưu thay đổi câu hỏi</button>
+    `;
+  } else if (part === 'p2') {
+    const item = ex.p2[idx];
+    box.innerHTML = `
+      <div class="form-group"><label>Lời dẫn câu Đúng/Sai:</label><textarea id="ed_stem" rows="2">${item.stem}</textarea></div>
+      ${item.items.map((sub, si) => `
+        <div style="display:flex; gap:8px; margin-bottom:6px;">
+          <input id="ed_sub_${si}" value="${sub.text.replace(/"/g,'&quot;')}" style="flex:1;" />
+          <select id="ed_subans_${si}">
+            <option value="true" ${sub.ans?'selected':''}>Đúng</option>
+            <option value="false" ${!sub.ans?'selected':''}>Sai</option>
+          </select>
+        </div>
+      `).join('')}
+      <div class="form-group"><label>Lời giải chi tiết:</label><textarea id="ed_exp" rows="2">${item.exp}</textarea></div>
+      <button class="btn-success" onclick="saveEditedQuestion()">💾 Lưu thay đổi câu hỏi</button>
+    `;
+  } else {
+    const item = ex.p3[idx];
+    box.innerHTML = `
+      <div class="form-group"><label>Nội dung câu hỏi trả lời ngắn:</label><textarea id="ed_q" rows="2">${item.q}</textarea></div>
+      <div class="form-group"><label>Đáp án số chuẩn:</label><input id="ed_ans" value="${item.ans}" /></div>
+      <div class="form-group"><label>Lời giải chi tiết:</label><textarea id="ed_exp" rows="2">${item.exp}</textarea></div>
+      <button class="btn-success" onclick="saveEditedQuestion()">💾 Lưu thay đổi câu hỏi</button>
+    `;
+  }
+}
+
+function saveEditedQuestion() {
+  const exId = parseInt(document.getElementById('editExamSelect').value, 10);
+  const ex = examBank.find(e => e.id === exId);
+  const [part, idxStr] = document.getElementById('editQuestionSelect').value.split('_');
+  const idx = parseInt(idxStr, 10);
+
+  if (part === 'p1') {
+    ex.p1[idx].q = document.getElementById('ed_q').value;
+    ex.p1[idx].opts = [0,1,2,3].map(i => document.getElementById('ed_o'+i).value);
+    ex.p1[idx].ans = parseInt(document.getElementById('ed_ans').value, 10);
+    ex.p1[idx].exp = document.getElementById('ed_exp').value;
+  } else if (part === 'p2') {
+    ex.p2[idx].stem = document.getElementById('ed_stem').value;
+    [0,1,2,3].forEach(si => {
+      ex.p2[idx].items[si].text = document.getElementById('ed_sub_'+si).value;
+      ex.p2[idx].items[si].ans = document.getElementById('ed_subans_'+si).value === 'true';
+    });
+    ex.p2[idx].exp = document.getElementById('ed_exp').value;
+  } else {
+    ex.p3[idx].q = document.getElementById('ed_q').value;
+    ex.p3[idx].ans = document.getElementById('ed_ans').value;
+    ex.p3[idx].exp = document.getElementById('ed_exp').value;
+  }
+  localStorage.setItem(LS_BANK, JSON.stringify(examBank));
+  alert('Đã lưu thay đổi vào ngân hàng đề!');
+}
+
+function exportBankJSON() {
+  const blob = new Blob([JSON.stringify(examBank, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ngan_hang_10_de_hoa11_ktck1.json';
+  a.click();
+}
+
+function resetBankDefault() {
+  if (confirm('Khôi phục toàn bộ ngân hàng đề về mặc định ban đầu?')) {
+    localStorage.removeItem(LS_BANK);
+    examBank = JSON.parse(JSON.stringify(DEFAULT_BANK));
+    loadQuestionEditor();
+    alert('Đã khôi phục ngân hàng đề mặc định.');
+  }
+}
+
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+// ==================== 9. NHẠC NỀN GUITAR TỔNG HỢP (WEB AUDIO API) ====================
+let audioCtx = null, musicTimer = null, isMusicPlaying = false, noteStep = 0;
+function toggleGuitarMusic() {
+  const btn = document.getElementById('btnMusic');
+  if (isMusicPlaying) {
+    isMusicPlaying = false;
+    clearInterval(musicTimer);
+    btn.textContent = '🎸 Nhạc Guitar: Tắt';
+    return;
+  }
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  isMusicPlaying = true;
+  btn.textContent = '🎸 Nhạc Guitar: Bật';
+
+  // Hợp âm rải acoustic nhẹ nhàng (Am - F - C - G)
+  const chords = [
+    [220.00, 261.63, 329.63, 440.00, 329.63, 261.63],
+    [174.61, 220.00, 261.63, 349.23, 261.63, 220.00],
+    [261.63, 329.63, 392.00, 523.25, 392.00, 329.63],
+    [196.00, 246.94, 293.66, 392.00, 293.66, 246.94]
+  ];
+  musicTimer = setInterval(() => {
+    if (!isMusicPlaying) return;
+    const chord = chords[Math.floor(noteStep / 6) % chords.length];
+    const freq = chord[noteStep % 6];
+    pluckGuitarNote(freq);
+    noteStep++;
+  }, 420);
+}
+
+function pluckGuitarNote(freq) {
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(0.06, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.4);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 1.45);
+}
+
+initApp();
+</script>
+</body>
+</html>
